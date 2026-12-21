@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Austin Zhao portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a robotics and autonomous systems engineer. The hero is a live path-planning simulation where visitors click a grid to send a small robot along an A* route, and can draw walls. Below are selected robotics projects, experience, education and contact links, in a graphite, warm off-white and electric blue style with scroll animations. Also known as a developer portfolio, personal homepage or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f4f0,#0f1013);--ink:light-dark(#121317,#ecebe6);--mute:light-dark(#55575f,#a4a6ae);--soft:light-dark(#e9e7e1,#1a1b20);--line:light-dark(#d6d3cb,#2c2e35);--blue:light-dark(#17181d,#17181d);--deep:light-dark(#222429,#202227);--coral:#3d6cff;--on:#f5f4f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.02em}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.rv{transition:transform .8s cubic-bezier(.2,.8,.2,1)}.rv.out{transform:translateY(48px) rotate(-1.2deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--on)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+nav .me{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .me i{width:14px;height:14px;border-radius:4px;background:var(--coral);display:block}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;font-weight:500;border-radius:8px}
+nav ul a:hover{background:rgba(255,255,255,.14)}
+@media(max-width:620px){nav ul li:not(:last-child){display:none}}
+</style>
+<div id="prog"></div>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top"><i></i>Austin Zhao</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+#top{background:var(--blue);color:var(--on);padding-top:clamp(28px,4vw,56px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(48px,8vw,104px);letter-spacing:-.035em;line-height:.95;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .role{font:500 clamp(20px,2.2vw,26px)/1.25 "Space Grotesk",sans-serif;margin:20px 0 12px;animation:up .9s .12s cubic-bezier(.2,.8,.2,1) both}
+.hero .sub{font-size:17px;opacity:.88;max-width:46ch;margin:0 0 28px;animation:up .9s .22s cubic-bezier(.2,.8,.2,1) both}
+.hero .sub b{color:#fff;background:var(--coral);padding:1px 7px;border-radius:5px;font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:up .9s .32s cubic-bezier(.2,.8,.2,1) both}
+.cta .btn.fill{background:var(--coral);color:#fff;border-color:var(--coral)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sim{background:var(--deep);border-radius:22px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);animation:up 1s .2s cubic-bezier(.2,.8,.2,1) both}
+.sim .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 6px 12px}
+.sim .bar p{margin:0;font-size:14px;opacity:.9}
+.sim .tools{display:flex;gap:8px;flex-wrap:wrap}
+.sim .tools button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+.sim .tools button[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+#simwrap{position:relative;height:clamp(300px,42vw,460px);border-radius:14px;overflow:hidden;touch-action:none}
+#sim{display:block;width:100%;height:100%;cursor:crosshair}
+.read{display:flex;gap:18px;flex-wrap:wrap;padding:12px 6px 2px;font-size:14px}
+.read span{opacity:.75}.read b{font:700 18px "Space Grotesk",sans-serif;margin-left:6px}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+.p1{color:light-dark(#101114,#0b0c0f)}.p2{color:light-dark(rgba(255,255,255,.07),rgba(255,255,255,.06))}.p3{color:light-dark(#e9e7e1,#d6d4cd)}.p4{color:light-dark(rgba(61,108,255,.30),rgba(61,108,255,.26))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-block:clamp(28px,4vw,48px) 0}
+.chips span{border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-size:15px}
+</style>
+<header id="top" class="band">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Austin<br>Zhao</h1>
+        <p class="role">Robotics &amp; Autonomous Systems Engineer</p>
+        <p class="sub">I build planning and learning algorithms that carry robots from simulation into the real world. Now an <b>Algorithm Engineer at Imagry</b>, working on autonomous driving and motion planning.</p>
+        <div class="cta">
+          <a class="btn fill" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="sim">
+        <div class="bar">
+          <p>Live A* planner: tap the grid to set a goal</p>
+          <div class="tools">
+            <button id="walls" type="button" aria-pressed="false">Draw walls</button>
+            <button id="shuffle" type="button">New map</button>
+          </div>
+        </div>
+        <div id="simwrap">
+          <canvas id="sim" aria-label="Interactive grid where a robot plans a path with A* to the point you tap"></canvas>
+          <span class="probe p1"></span><span class="probe p2"></span><span class="probe p3"></span><span class="probe p4"></span>
+        </div>
+        <div class="read"><div><span>Nodes explored</span><b id="rn">0</b></div><div><span>Path cost</span><b id="rc">0</b></div><div><span>Status</span><b id="rs">Planning</b></div></div>
+      </div>
+    </div>
+    <div class="chips"><span>Motion planning</span><span>Reinforcement learning</span><span>Autonomous navigation</span><span>Robotic manipulation</span><span>ROS2 &amp; Gazebo</span><span>Sim-to-real</span></div>
+  </div>
+</header>
+
+<style>
+#about .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){#about .grid{grid-template-columns:minmax(0,1fr)}}
+#about p{font-size:clamp(17px,1.6vw,19px);max-width:64ch;color:var(--mute)}
+#about p.lead{font-size:clamp(21px,2.3vw,27px);line-height:1.4;color:var(--ink);font-family:"Space Grotesk",sans-serif;font-weight:500;margin-top:24px}
+.edu{display:grid;gap:14px}
+.edu div{background:var(--soft);border-radius:18px;padding:22px 24px}
+.edu small{display:block;color:var(--coral);font-weight:600;font-size:14px;margin-bottom:6px}
+.edu h3{font-size:clamp(22px,2.4vw,28px)}
+.edu p{margin:8px 0 0!important;font-size:16px!important}
+</style>
+<section id="about" class="band">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2>From simulation to the street</h2>
+      <p class="lead">I studied computer engineering and robotics, and I focus on autonomous navigation, motion planning, reinforcement learning and intelligent robotic systems.</p>
+      <p>I enjoy building algorithms that close the gap between simulation and real hardware: autonomous mobile robots, robotic manipulation and robot decision-making. At Imagry I work on motion planning for autonomous driving.</p>
+    </div>
+    <div class="edu rv">
+      <div><small>Master's degree</small><h3>UC Berkeley</h3><p>M.Eng. in Electrical Engineering &amp; Computer Sciences, Robotics &amp; Embedded Systems</p></div>
+      <div><small>Bachelor's degree</small><h3>University of Virginia</h3><p>B.S. in Computer Engineering</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#projects{background:var(--soft)}
+#projects .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+#projects .head p{margin:0;color:var(--mute);max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:light-dark(#ffffff,#17181c);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}
+.card .art{background:#1d1f25;aspect-ratio:16/8;position:relative}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-size:clamp(22px,2.2vw,28px)}
+.card p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{background:var(--soft);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:500}
+.badge{align-self:flex-start;background:var(--coral);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.art .mv{animation:drive 6s ease-in-out infinite alternate}
+.art .sw{transform-origin:90px 150px;animation:sw 3.6s ease-in-out infinite alternate}
+.art .sw2{transform-origin:150px 92px;animation:sw 3.6s .4s ease-in-out infinite alternate-reverse}
+.art .dash{stroke-dasharray:8 9;animation:dash 1.4s linear infinite}
+.art .grow{stroke-dasharray:600;stroke-dashoffset:600;animation:grow 4s ease-out infinite}
+@keyframes drive{to{transform:translate(150px,-40px)}}
+@keyframes sw{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes dash{to{stroke-dashoffset:-34}}
+@keyframes grow{70%,100%{stroke-dashoffset:0}}
+</style>
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Selected projects</h2>
+      <p>Navigation, manipulation, human-robot interaction and learning, tested in simulation and on real robots.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+#experience .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+@media(max-width:800px){#experience .cols{grid-template-columns:minmax(0,1fr)}}
+.track{position:relative;padding-left:40px;--p:0}
+.track::before,.track::after{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--line)}
+.track::after{background:var(--coral);transform-origin:top;transform:scaleY(var(--p))}
+.wp{position:relative;padding-bottom:34px}
+.wp:last-child{padding-bottom:0}
+.wp::before{content:"";position:absolute;left:-37px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);z-index:1}
+.wp.now::before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 6px rgba(61,108,255,.25)}
+.wp small{color:var(--coral);font-weight:600;font-size:14px}
+.wp h3{font-size:clamp(22px,2.4vw,30px);margin:4px 0 6px}
+.wp p{margin:0;color:var(--mute)}
+#experience h4{font:700 15px Inter,sans-serif;color:var(--mute);margin:0 0 20px}
+</style>
+<section id="experience" class="band">
+  <div class="wrap">
+    <h2 class="rv">Experience</h2>
+    <div class="cols">
+      <div class="rv">
+        <h4>Work</h4>
+        <div class="track" id="track">
+          <div class="wp now"><small>Current</small><h3>Imagry</h3><p>Algorithm Engineer, working on autonomous driving and motion planning.</p></div>
+          <div class="wp"><small>Teaching</small><h3>Futurebytes</h3><p>Robotics &amp; Coding Instructor.</p></div>
+          <div class="wp"><small>Research</small><h3>UVA Collaborative Robotics Lab</h3><p>Undergraduate Research Assistant. Research on decision-making for NAO humanoid robots, accepted at IROS 2026.</p></div>
+        </div>
+      </div>
+      <div class="rv">
+        <h4>What I work on</h4>
+        <div class="track" id="track2">
+          <div class="wp"><small>Planning</small><h3>Motion planning</h3><p>Global search like A* combined with learned local policies for real-time navigation.</p></div>
+          <div class="wp"><small>Learning</small><h3>Reinforcement &amp; imitation learning</h3><p>PPO, TD3, curriculum learning, learning from demonstrations and Vision-Language-Action models.</p></div>
+          <div class="wp"><small>Deployment</small><h3>Sim-to-real</h3><p>Building in ROS2 and Gazebo, then evaluating on physical robots.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--coral);color:#fff}
+#contact .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+@media(max-width:800px){#contact .grid{grid-template-columns:minmax(0,1fr)}}
+#contact h2{font-size:clamp(40px,7vw,88px);letter-spacing:-.03em}
+#contact p{font-size:18px;max-width:52ch;margin:18px 0 0}
+.links{display:grid;gap:10px}
+.links a,.links button{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:54px;padding:0 22px;border-radius:16px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.6);color:#fff;text-decoration:none;font:600 16px Inter,sans-serif;cursor:pointer;text-align:left}
+.links a:hover,.links button:hover{background:#fff;color:var(--coral)}
+.links em{font-style:normal;font-weight:400;opacity:.9;overflow-wrap:anywhere}
+footer{background:var(--blue);color:#fff;padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:none}
+</style>
+<section id="contact" class="band">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2>Let's talk robots</h2>
+      <p>I'm happy to talk about autonomous systems, motion planning, robot learning, or collaborating on a project.</p>
+    </div>
+    <div class="links rv">
+      <button id="copy" type="button"><span>Email</span><em id="mail">jinhong.iac@gmail.com</em></button>
+      <a href="https://www.linkedin.com/in/jinhongzhao" target="_blank" rel="noopener"><span>LinkedIn</span><em>in/jinhongzhao</em></a>
+      <a href="https://github.com/imagryaustin" target="_blank" rel="noopener"><span>GitHub</span><em>imagryaustin</em></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Austin Zhao</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+/* ---------- Project cards ---------- */
+const arts={
+nav:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(255,255,255,.12)">${Array.from({length:21},(_,i)=>`<line x1="${i*20}" y1="0" x2="${i*20}" y2="200"/>`).join('')}${Array.from({length:11},(_,i)=>`<line x1="0" y1="${i*20}" x2="400" y2="${i*20}"/>`).join('')}</g><g fill="#fff" opacity=".9"><rect x="140" y="40" width="40" height="60" rx="4"/><rect x="240" y="100" width="60" height="40" rx="4"/><rect x="80" y="120" width="40" height="40" rx="4"/></g><path class="dash" d="M70 170 L130 110 L200 110 L230 80 L330 60" fill="none" stroke="#3d6cff" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="60" r="10" fill="none" stroke="#3d6cff" stroke-width="4"/><g class="mv"><rect x="52" y="156" width="34" height="24" rx="6" fill="#fff"/><circle cx="78" cy="168" r="4" fill="#3d6cff"/></g></svg>`,
+arm:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><rect x="0" y="170" width="400" height="30" fill="rgba(255,255,255,.12)"/><rect x="60" y="150" width="60" height="22" rx="6" fill="#fff"/><g class="sw"><rect x="82" y="86" width="16" height="70" rx="8" fill="#fff"/><g class="sw2"><rect x="92" y="84" width="76" height="16" rx="8" fill="#fff" opacity=".92"/><path d="M166 80 l22 -6 M166 104 l22 6" stroke="#3d6cff" stroke-width="7" stroke-linecap="round"/></g><circle cx="90" cy="92" r="11" fill="#3d6cff"/></g><rect x="250" y="146" width="34" height="26" rx="4" fill="#3d6cff"/><rect x="300" y="132" width="40" height="40" rx="4" fill="#fff" opacity=".5"/><path class="dash" d="M190 92 C230 100 250 120 266 140" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/></svg>`,
+nao:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><ellipse cx="150" cy="190" rx="70" ry="10" fill="rgba(0,0,40,.25)"/><rect x="118" y="110" width="64" height="74" rx="18" fill="#fff"/><circle cx="150" cy="138" r="9" fill="#3d6cff"/><rect x="108" y="40" width="84" height="70" rx="30" fill="#fff"/><rect x="120" y="62" width="60" height="22" rx="11" fill="#17181d"/><circle cx="136" cy="73" r="6" fill="#9db6ff"/><circle cx="164" cy="73" r="6" fill="#9db6ff"/><g class="sw2" style="transform-origin:182px 120px"><rect x="180" y="116" width="44" height="13" rx="6.5" fill="#fff"/></g><path d="M226 40 h130 a14 14 0 0 1 14 14 v40 a14 14 0 0 1 -14 14 h-96 l-22 18 v-18 h-12 a14 14 0 0 1 -14 -14 v-40 a14 14 0 0 1 14 -14z" fill="#3d6cff"/><rect x="244" y="60" width="100" height="8" rx="4" fill="#fff"/><rect x="244" y="78" width="70" height="8" rx="4" fill="#fff" opacity=".7"/></svg>`,
+rl:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><g stroke="rgba(255,255,255,.14)"><line x1="40" y1="40" x2="380" y2="40"/><line x1="40" y1="90" x2="380" y2="90"/><line x1="40" y1="140" x2="380" y2="140"/></g><line x1="40" y1="170" x2="380" y2="170" stroke="#fff" stroke-width="2"/><path class="grow" d="M40 160 C70 158 80 150 100 152 S130 140 150 130 S180 118 200 104 S230 92 250 70 S300 56 330 50 S360 46 380 44" fill="none" stroke="#3d6cff" stroke-width="5" stroke-linecap="round"/><path d="M40 162 C80 160 110 150 140 145 S200 128 240 112 S320 96 380 90" fill="none" stroke="#fff" stroke-width="3" opacity=".55" stroke-dasharray="6 6"/><text x="296" y="34" fill="#fff" font-family="Inter,sans-serif" font-size="14" font-weight="600">PPO</text><text x="330" y="112" fill="#fff" opacity=".75" font-family="Inter,sans-serif" font-size="14" font-weight="600">TD3</text><text x="44" y="190" fill="#fff" opacity=".7" font-family="Inter,sans-serif" font-size="12">training steps →</text></svg>`};
+const projects=[
+ {art:'nav',t:'Autonomous robot navigation with A* and RL',d:'An autonomous robot car built with ROS2 and Gazebo. Global A* path planning is combined with a reinforcement-learning local navigation policy, evaluated in simulation and in the real world.',tags:['ROS2','Gazebo','A*','Reinforcement learning','Real-world testing']},
+ {art:'arm',t:'SO-ARM 101 Pro: manipulation & imitation learning',d:'A 6-DoF robotic manipulation system with leader-arm teleoperation, collecting demonstrations for imitation learning and exploring Vision-Language-Action approaches to pick-and-place.',tags:['6-DoF arm','Teleoperation','Imitation learning','VLA']},
+ {art:'nao',t:'Learning-based decision making for NAO robots',badge:'Accepted at IROS 2026',d:'Collaborative robotics research on decision-making for interactive storytelling with NAO humanoid robots.',tags:['Human-robot interaction','Decision making','NAO humanoid']},
+ {art:'rl',t:'Reinforcement learning for autonomous navigation',d:'Implementing and experimenting with PPO and TD3, exploring policy optimization, curriculum learning and sim-to-real transfer for autonomous robots.',tags:['PPO','TD3','Curriculum learning','Sim-to-real']}];
+document.getElementById('cards').innerHTML=projects.map(p=>`<article class="card rv"><div class="art">${arts[p.art]}</div><div class="body">${p.badge?`<span class="badge">${p.badge}</span>`:''}<h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');
+
+/* ---------- Scroll effects ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog=document.getElementById('prog');
+const tracks=[...document.querySelectorAll('.track')];
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  for(const t of tracks){const r=t.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));t.style.setProperty('--p',reduce?1:p)}
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+if(!reduce&&'IntersectionObserver' in window){
+  const revealObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('out');revealObs.unobserve(e.target)}},{threshold:.08});
+  document.querySelectorAll('.rv').forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('out');el.style.transitionDelay=(i%2)*90+'ms';revealObs.observe(el)}});
+}
+
+/* ---------- Copy email ---------- */
+const copyBtn=document.getElementById('copy'),mail=document.getElementById('mail');
+copyBtn.addEventListener('click',async()=>{const v='jinhong.iac@gmail.com';try{await navigator.clipboard.writeText(v);mail.textContent='Copied to clipboard'}catch(e){mail.textContent=v;const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>mail.textContent=v,1800)});
+
+/* ---------- A* simulator ---------- */
+const wrap=document.getElementById('simwrap'),cv=document.getElementById('sim'),ctx=cv.getContext('2d');
+const rn=document.getElementById('rn'),rc=document.getElementById('rc'),rs=document.getElementById('rs');
+const wallsBtn=document.getElementById('walls'),shuffleBtn=document.getElementById('shuffle');
+let col={};
+function readColors(){const g=c=>getComputedStyle(wrap.querySelector(c)).color;col={bg:g('.p1'),grid:g('.p2'),wall:g('.p3'),exp:g('.p4'),coral:'#3d6cff'}}
+readColors();
+new MutationObserver(readColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',readColors);
+
+let W=0,H=0,C=28,cols=0,rows=0,ox=0,oy=0,grid=new Uint8Array(0),seed=7;
+let goal=0,path=[],order=[],shown=0,pi=0,cost=0,robot={x:0,y:0,a:0},arrived=0,lastUser=-1e9,drawMode=false,painting=-1,t0=performance.now();
+const idx=(x,y)=>y*cols+x, cx=i=>ox+(i%cols+.5)*C, cy=i=>oy+((i/cols|0)+.5)*C;
+const free=(x,y)=>x>=0&&y>=0&&x<cols&&y<rows&&!grid[idx(x,y)];
+function rng(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+
+function build(){
+  const r=wrap.getBoundingClientRect();W=r.width;H=r.height;const dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  C=W<520?24:30;cols=Math.max(8,Math.floor(W/C));rows=Math.max(6,Math.floor(H/C));ox=(W-cols*C)/2;oy=(H-rows*C)/2;
+  grid=new Uint8Array(cols*rows);
+  const n=Math.floor(cols*rows/30);
+  for(let k=0;k<n;k++){const w=1+(rng()*3|0),h=1+(rng()*3|0),x=rng()*cols|0,y=rng()*rows|0;for(let j=y;j<Math.min(rows,y+h);j++)for(let i=x;i<Math.min(cols,x+w);i++)grid[idx(i,j)]=1}
+  for(let j=rows-4;j<rows;j++)for(let i=0;i<4;i++)if(j>=0)grid[idx(i,j)]=0;
+  const s=idx(1,rows-2);robot={x:cx(s),y:cy(s),a:-Math.PI/4};
+  setGoal(randomGoal(true));
+}
+function randomGoal(far){
+  for(let k=0;k<400;k++){const x=rng()*cols|0,y=rng()*rows|0;if(!free(x,y))continue;const i=idx(x,y);if(Math.hypot(cx(i)-robot.x,cy(i)-robot.y)>(far?W*.5:C*5))return i}
+  return idx(cols-2,1);
+}
+function robotCell(){const x=Math.min(cols-1,Math.max(0,Math.floor((robot.x-ox)/C))),y=Math.min(rows-1,Math.max(0,Math.floor((robot.y-oy)/C)));return idx(x,y)}
+function astar(s,t){
+  const N=cols*rows,g=new Float32Array(N).fill(Infinity),f=new Float32Array(N).fill(Infinity),par=new Int32Array(N).fill(-1),closed=new Uint8Array(N),open=[s],ord=[];
+  const tx=t%cols,ty=t/cols|0,h=i=>{const dx=Math.abs(i%cols-tx),dy=Math.abs((i/cols|0)-ty);return dx+dy-.5858*Math.min(dx,dy)};
+  g[s]=0;f[s]=h(s);
+  while(open.length){
+    let b=0;for(let k=1;k<open.length;k++)if(f[open[k]]<f[open[b]])b=k;
+    const c=open[b];open[b]=open[open.length-1];open.pop();
+    if(closed[c])continue;closed[c]=1;ord.push(c);if(c===t)break;
+    const x=c%cols,y=c/cols|0;
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+      const nx=x+dx,ny=y+dy;if(!free(nx,ny))continue;
+      if(dx&&dy&&(!free(x+dx,y)||!free(x,y+dy)))continue;
+      const ni=idx(nx,ny),ng=g[c]+(dx&&dy?1.4142:1);
+      if(ng<g[ni]){g[ni]=ng;f[ni]=ng+h(ni);par[ni]=c;open.push(ni)}
+    }
+  }
+  if(!closed[t])return{ord,path:null,cost:0};
+  const p=[];for(let i=t;i!==-1;i=par[i])p.unshift(i);
+  return{ord,path:p,cost:g[t]};
+}
+function setGoal(i){
+  goal=i;const r=astar(robotCell(),i);order=r.ord;shown=reduce?order.length:0;
+  path=r.path||[];pi=0;cost=r.cost;
+  rn.textContent=order.length;rc.textContent=r.path?cost.toFixed(1):'–';rs.textContent=r.path?'Planning':'No path';
+  if(reduce&&path.length){const e=path[path.length-1];robot.x=cx(e);robot.y=cy(e);pi=path.length;rs.textContent='Arrived'}
+}
+function cellAt(e){const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left-ox)/C),y=Math.floor((e.clientY-r.top-oy)/C);return x<0||y<0||x>=cols||y>=rows?-1:idx(x,y)}
+cv.addEventListener('pointerdown',e=>{
+  const i=cellAt(e);if(i<0)return;lastUser=performance.now();
+  if(drawMode||e.shiftKey){if(i===robotCell())return;painting=grid[i]?0:1;grid[i]=painting;cv.setPointerCapture(e.pointerId);return}
+  if(grid[i]){rs.textContent='Blocked cell';return}
+  setGoal(i);
+});
+cv.addEventListener('pointermove',e=>{if(painting<0)return;const i=cellAt(e);if(i>=0&&i!==robotCell()&&i!==goal)grid[i]=painting});
+const endPaint=()=>{if(painting>=0){painting=-1;setGoal(goal)}};
+cv.addEventListener('pointerup',endPaint);cv.addEventListener('pointercancel',endPaint);
+wallsBtn.addEventListener('click',()=>{drawMode=!drawMode;wallsBtn.setAttribute('aria-pressed',drawMode)});
+shuffleBtn.addEventListener('click',()=>{seed=(Date.now()&0xffff)+1;lastUser=performance.now();build()});
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function frame(now){
+  const dt=Math.min(50,now-t0);t0=now;
+  if(shown<order.length)shown=Math.min(order.length,shown+Math.max(2,order.length/32));
+  else if(pi<path.length){
+    const tx=cx(path[pi]),ty=cy(path[pi]),dx=tx-robot.x,dy=ty-robot.y,d=Math.hypot(dx,dy),sp=.16*dt;
+    if(d<=sp){robot.x=tx;robot.y=ty;pi++;if(pi>=path.length){arrived=now;rs.textContent='Arrived'}}
+    else{robot.x+=dx/d*sp;robot.y+=dy/d*sp;rs.textContent='Driving';let da=Math.atan2(dy,dx)-robot.a;da=Math.atan2(Math.sin(da),Math.cos(da));robot.a+=da*Math.min(1,dt/90)}
+  }else if(!reduce&&now-lastUser>6000&&now-arrived>1400&&path.length!==0||(!reduce&&!path.length&&now-lastUser>6000&&now-arrived>2500)){arrived=now;setGoal(randomGoal(false))}
+  ctx.fillStyle=col.bg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=col.grid;ctx.lineWidth=1;ctx.beginPath();
+  for(let i=0;i<=cols;i++){ctx.moveTo(ox+i*C+.5,oy);ctx.lineTo(ox+i*C+.5,oy+rows*C)}
+  for(let j=0;j<=rows;j++){ctx.moveTo(ox,oy+j*C+.5);ctx.lineTo(ox+cols*C,oy+j*C+.5)}
+  ctx.stroke();
+  ctx.fillStyle=col.exp;for(let k=0;k<shown;k++){const i=order[k];ctx.fillRect(ox+(i%cols)*C+2,oy+(i/cols|0)*C+2,C-4,C-4)}
+  ctx.fillStyle=col.wall;for(let i=0;i<grid.length;i++)if(grid[i]){rr(ox+(i%cols)*C+2,oy+(i/cols|0)*C+2,C-4,C-4,5);ctx.fill()}
+  if(path.length&&shown>=order.length){
+    ctx.strokeStyle=col.coral;ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([2,9]);ctx.lineDashOffset=-now/40;
+    ctx.beginPath();ctx.moveTo(robot.x,robot.y);for(let k=pi;k<path.length;k++)ctx.lineTo(cx(path[k]),cy(path[k]));ctx.stroke();ctx.setLineDash([])
+  }
+  const gx=cx(goal),gy=cy(goal),pulse=reduce?0:(Math.sin(now/260)+1)*3;
+  ctx.strokeStyle=col.coral;ctx.lineWidth=3;ctx.beginPath();ctx.arc(gx,gy,C*.32+pulse,0,7);ctx.stroke();
+  ctx.fillStyle=col.coral;ctx.beginPath();ctx.arc(gx,gy,C*.13,0,7);ctx.fill();
+  ctx.save();ctx.translate(robot.x,robot.y);ctx.rotate(robot.a);
+  const L=C*.95,Wd=C*.66;
+  if(!reduce){ctx.fillStyle='rgba(61,108,255,.2)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,C*2.4,-.5,.5);ctx.closePath();ctx.fill()}
+  ctx.fillStyle='#17181d';rr(-L*.38,-Wd/2-4,L*.26,5,2);ctx.fill();rr(L*.12,-Wd/2-4,L*.26,5,2);ctx.fill();rr(-L*.38,Wd/2-1,L*.26,5,2);ctx.fill();rr(L*.12,Wd/2-1,L*.26,5,2);ctx.fill();
+  ctx.fillStyle='#fff';rr(-L/2,-Wd/2,L,Wd,6);ctx.fill();
+  ctx.fillStyle=col.coral;ctx.beginPath();ctx.arc(L*.16,0,Wd*.24,0,7);ctx.fill();
+  ctx.fillStyle='#17181d';rr(-L*.4,-Wd*.22,L*.3,Wd*.44,3);ctx.fill();
+  ctx.restore();
+  requestAnimationFrame(frame);
+}
+const simResize=new ResizeObserver(()=>{const r=wrap.getBoundingClientRect();if(Math.abs(r.width-W)>40||Math.abs(r.height-H)>40||!W)build()});
+simResize.observe(wrap);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
