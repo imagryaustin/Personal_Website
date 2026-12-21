@@ -326,7 +326,7 @@ function setGoal(i){
   goal=i;const r=astar(robotCell(),i);order=r.ord;shown=reduce?order.length:0;
   path=r.path||[];pi=0;cost=r.cost;
   rn.textContent=order.length;rc.textContent=r.path?cost.toFixed(1):'–';rs.textContent=r.path?'Planning':'No path';
-  if(reduce&&path.length){const e=path[path.length-1];robot.x=cx(e);robot.y=cy(e);pi=path.length;rs.textContent='Arrived'}
+  if(reduce&&path.length){const e=path[path.length-1];if(path.length>1){const f=path[path.length-2];robot.a=Math.atan2(cy(e)-cy(f),cx(e)-cx(f))}robot.x=cx(e);robot.y=cy(e);pi=path.length;rs.textContent='Arrived'}
 }
 function cellAt(e){const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left-ox)/C),y=Math.floor((e.clientY-r.top-oy)/C);return x<0||y<0||x>=cols||y>=rows?-1:idx(x,y)}
 cv.addEventListener('pointerdown',e=>{
@@ -346,9 +346,19 @@ function frame(now){
   const dt=Math.min(50,now-t0);t0=now;
   if(shown<order.length)shown=Math.min(order.length,shown+Math.max(2,order.length/32));
   else if(pi<path.length){
-    const tx=cx(path[pi]),ty=cy(path[pi]),dx=tx-robot.x,dy=ty-robot.y,d=Math.hypot(dx,dy),sp=.16*dt;
-    if(d<=sp){robot.x=tx;robot.y=ty;pi++;if(pi>=path.length){arrived=now;rs.textContent='Arrived'}}
-    else{robot.x+=dx/d*sp;robot.y+=dy/d*sp;rs.textContent='Driving';let da=Math.atan2(dy,dx)-robot.a;da=Math.atan2(Math.sin(da),Math.cos(da));robot.a+=da*Math.min(1,dt/90)}
+    const last=pi===path.length-1,tx=cx(path[pi]),ty=cy(path[pi]),dx=tx-robot.x,dy=ty-robot.y,d=Math.hypot(dx,dy);
+    if(d<(last?1.5:C*.45)){if(last){robot.x=tx;robot.y=ty}pi++;if(pi>=path.length){arrived=now;rs.textContent='Arrived'}}
+    else{
+      /* steer like a differential-drive robot: turn toward the waypoint, slow down while misaligned */
+      let da=Math.atan2(dy,dx)-robot.a;da=Math.atan2(Math.sin(da),Math.cos(da));
+      robot.a+=Math.sign(da)*Math.min(Math.abs(da),.0065*dt);
+      const align=Math.max(0,Math.cos(da)),step=Math.min(.17*dt*align*align,d);
+      const px=robot.x,py=robot.y;
+      robot.x+=Math.cos(robot.a)*step;robot.y+=Math.sin(robot.a)*step;
+      /* heading follows actual motion: previous position -> current position */
+      if(step>.05)robot.a=Math.atan2(robot.y-py,robot.x-px);
+      rs.textContent=align<.6?'Turning':'Driving';
+    }
   }else if(!reduce&&now-lastUser>6000&&now-arrived>1400&&path.length!==0||(!reduce&&!path.length&&now-lastUser>6000&&now-arrived>2500)){arrived=now;setGoal(randomGoal(false))}
   ctx.fillStyle=col.bg;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle=col.grid;ctx.lineWidth=1;ctx.beginPath();
@@ -366,7 +376,8 @@ function frame(now){
   ctx.fillStyle=col.coral;ctx.beginPath();ctx.arc(gx,gy,C*.13,0,7);ctx.fill();
   ctx.save();ctx.translate(robot.x,robot.y);ctx.rotate(robot.a);
   const L=C*.95,Wd=C*.66;
-  if(!reduce){ctx.fillStyle='rgba(61,108,255,.2)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,C*2.4,-.5,.5);ctx.closePath();ctx.fill()}
+  if(!reduce){const sw=now/420;ctx.fillStyle='rgba(61,108,255,.2)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,C*2.4,sw-.45,sw+.45);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(61,108,255,.1)';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,C*1.6,-.35,.35);ctx.closePath();ctx.fill()}
   ctx.fillStyle='#17181d';rr(-L*.38,-Wd/2-4,L*.26,5,2);ctx.fill();rr(L*.12,-Wd/2-4,L*.26,5,2);ctx.fill();rr(-L*.38,Wd/2-1,L*.26,5,2);ctx.fill();rr(L*.12,Wd/2-1,L*.26,5,2);ctx.fill();
   ctx.fillStyle='#fff';rr(-L/2,-Wd/2,L,Wd,6);ctx.fill();
   ctx.fillStyle=col.coral;ctx.beginPath();ctx.arc(L*.16,0,Wd*.24,0,7);ctx.fill();
